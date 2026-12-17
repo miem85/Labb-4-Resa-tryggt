@@ -238,3 +238,128 @@ a {
   min-height: 2.75rem;
   align-items: center;
 }
+/* Brödsmulor: listan får radbrytas om länkarna inte ryms på en rad. */
+.breadcrumbs {
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Rita avskiljaren utan text; listans ordning räcker för skärmläsaren. */
+.breadcrumbs li + li::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-top: 2px solid var(--border);
+  border-right: 2px solid var(--border);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.breadcrumbs [aria-current="page"] {
+  font-weight: 700;
+}
+
+/* Birgittas startsida */
+.dashboard h1,
+.next-trip h2 {
+  color: var(--forest);
+}
+
+.booking-link {
+  min-height: 5.5rem;
+  font-size: 1.25rem;
+}
+
+.action-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.action-content img {
+  flex-shrink: 0;
+}
+
+.dashboard .action small {
+  display: inline-block;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.booking-link small {
+  display: block;
+}
+
+.next-trip h2 {
+  margin-bottom: 0.4rem;
+}
+
+.trip-link {
+  padding-block: 0.9rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.trip-link strong {
+  color: var(--forest);
+  font-size: 1.45rem;
+}
+
+/* Låt långa ord brytas i smala kort, även vid större text. */
+.dashboard-nav .action {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Mobil med plats för två kort. Profillänken ligger fortfarande på en egen rad. */
+@media (min-width: 23rem) {
+  .dashboard-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-nav .action:not(.profile-link) {
+    min-height: 5.25rem;
+  }
+
+  .dashboard-nav .profile-link {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Dator: ändra placeringen visuellt utan att ändra kodens läsordning. */
+@media (min-width: 52rem) {
+  .main.dashboard {
+    max-width: 64rem;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    align-items: start;
+  }
+
+  .dashboard-nav {
+    grid-column: 1 / -1;
+  }
+}
