@@ -1,11 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Resa tryggt är ett kursprojekt om färdtjänst i Munkfors."
+    />
+    <title>Välkommen | Resa tryggt</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/favicon/resa-tryggt-favicon-gron.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon/resa-tryggt-favicon-gron.svg"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="index.html">
+          <picture>
+            <source srcset="images/resa-tryggt-vit.svg" type="image/svg+xml" />
+            <img
+              class="logo"
+              src="images/resa-tryggt-vit.png"
+              width="178"
+              height="54"
+              alt="Resa tryggt, startsida"
+            />
+          </picture>
+        </a>
+        <span class="place">Munkfors</span>
+      </div>
+    </header>
+
+    <main class="shell main" id="innehall" tabindex="-1">
+      <p class="eyebrow">Färdtjänst / Kursprojekt</p>
+      <h1>Välkommen</h1>
+      <p class="lead">Boka och hantera din färdtjänst.</p>
+
+      <div class="stack">
+        <div class="notice">
+          <strong>Ett kursprojekt för Munkfors</strong>
+          <p>Ingen riktig resa bokas.</p>
+        </div>
+
+        <a class="action primary" href="login.html">
+          Prova inloggning med BankID
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+
+        <section class="phone" aria-labelledby="telefon-rubrik">
+          <h2 id="telefon-rubrik">Boka via telefon</h2>
+          <p>
+            För en riktig färdtjänstresa, ring Värmlandstrafik. Du behöver inte
+            BankID.
+          </p>
+          <p><a href="tel:+46104847100">010-48 47 100</a></p>
+          <p>Öppet dygnet runt.</p>
+        </section>
+
+        <a class="action" href="about.html">
+          Om färdtjänst och kontakt
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="shell site-footer">
+      <div>
+        <strong>Laboration 4.2</strong>
+        <span>Fiktiva testuppgifter</span>
+      </div>
+      <a href="accessibility.html">Om webbplatsens tillgänglighet</a>
+    </footer>
+  </body>
 </html>
