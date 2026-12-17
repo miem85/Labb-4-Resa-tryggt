@@ -364,22 +364,23 @@ a {
     align-items: start;
   }
 
-.dashboard .booking-link {
-  margin-top: calc(1.125rem * 1.3 + 0.4rem);
-  align-self: stretch;
-}
+  .dashboard .booking-link {
+    margin-top: calc(1.125rem * 1.3 + 0.4rem);
+    align-self: stretch;
+  }
 
-.dashboard .next-trip {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-}
+  .dashboard .next-trip {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
 
-.dashboard .trip-link {
-  flex: 1;
-}
+  .dashboard .trip-link {
+    flex: 1;
+  }
 
-.dashboard-nav {
-  grid-column: 1 / -1;
-  column-gap: 1.5rem;
+  .dashboard-nav {
+    grid-column: 1 / -1;
+    column-gap: 1.5rem;
+  }
 }
