@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Välj resmål för en fiktiv enkelresa i Resa tryggt."
+    />
+    <title>Enkelresa, steg 1 av 3 | Resa tryggt</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/favicon/resa-tryggt-favicon-gron.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon/resa-tryggt-favicon-gron.svg"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="dashboard.html">
+          <picture>
+            <source srcset="images/resa-tryggt-vit.svg" type="image/svg+xml" />
+            <img
+              class="logo"
+              src="images/resa-tryggt-vit.png"
+              width="178"
+              height="54"
+              alt="Resa tryggt, min startsida"
+            />
+          </picture>
+        </a>
+        <span class="place">Munkfors</span>
+      </div>
+    </header>
+
+    <main class="shell main" id="innehall" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <ol>
+          <li><a href="dashboard.html">Start</a></li>
+          <li><a href="boka.html">Boka resa</a></li>
+          <li aria-current="page">Enkelresa</li>
+        </ol>
+      </nav>
+
+      <h1>Vart ska du åka?</h1>
+      <p class="lead">Steg 1 av 3 · Adresser och tid</p>
+
+      <form
+        class="stack booking-form"
+        id="single-trip-form"
+        action="anpassa.html"
+        method="get"
+      >
+        <div class="form-card">
+          <p><strong>Från</strong></p>
+          <p>Hem · Testvägen 4, Munkfors</p>
+        </div>
+
+        <div class="form-card form-field">
+          <label for="destination"><strong>Välj resmål</strong></label>
+          <p id="destination-hint">Välj ett resmål för att fortsätta.</p>
+          <select
+            id="destination"
+            name="destination"
+            aria-describedby="destination-hint"
+            required
+          >
+            <option value="">Välj ett resmål</option>
+            <option value="kulturhuset">Kulturhuset, Munkfors</option>
+            <option value="biblioteket">Biblioteket, Munkfors</option>
+          </select>
+        </div>
+
+        <div class="form-card">
+          <p><strong>Önskad hämtning</strong></p>
+          <p><time datetime="2026-12-18T10:00">18 december kl. 10.00</time></p>
+        </div>
+
+        <!-- Knappen aktiveras av main.js när besökaren har valt ett resmål. -->
+        <button
+          class="action primary"
+          id="continue-booking"
+          type="submit"
+          disabled
+        >
+          Fortsätt
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+
+        <a class="back-link" href="boka.html">
+          <span aria-hidden="true">←</span> Tillbaka
+        </a>
+      </form>
+
+      <noscript>
+        <p>JavaScript behöver vara på för att fortsätta i demobokningen.</p>
+      </noscript>
+    </main>
+
+    <footer class="shell site-footer">
+      <div>
+        <strong>Laboration 4.2</strong>
+        <span>Fiktiva testuppgifter</span>
+      </div>
+      <a href="tillganglighet.html">Om webbplatsens tillgänglighet</a>
+    </footer>
+  </body>
+</html>

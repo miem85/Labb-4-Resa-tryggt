@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anpassa resan, steg 2 av 3 | Resa tryggt</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/favicon/resa-tryggt-favicon-gron.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon/resa-tryggt-favicon-gron.svg"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="dashboard.html">
+          <picture>
+            <source srcset="images/resa-tryggt-vit.svg" type="image/svg+xml" />
+            <img
+              class="logo"
+              src="images/resa-tryggt-vit.png"
+              width="178"
+              height="54"
+              alt="Resa tryggt, min startsida"
+            />
+          </picture>
+        </a>
+        <span class="place">Munkfors</span>
+      </div>
+    </header>
+
+    <main class="shell main" id="innehall" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <ol>
+          <li><a href="dashboard.html">Start</a></li>
+          <li><a href="boka.html">Boka resa</a></li>
+          <li aria-current="page">Anpassa resan</li>
+        </ol>
+      </nav>
+
+      <h1>Anpassa resan</h1>
+      <p class="lead">Steg 2 av 3 · Resenärer och hjälpmedel</p>
+
+      <form
+        class="stack booking-form"
+        id="trip-options-form"
+        action="granska.html"
+        method="get"
+      >
+        <!-- Resmålet från steg 1 fylls i av JavaScript. -->
+        <input type="hidden" name="destination" id="trip-destination" />
+
+        <div class="form-card">
+          <p><strong>Registrerat hjälpmedel</strong></p>
+          <p>Rollator · enligt ditt tillstånd</p>
+        </div>
+
+        <fieldset class="form-card choices">
+          <legend><strong>Medresenär eller ledsagare</strong></legend>
+
+          <label class="choice">
+            <input type="radio" name="companion" value="none" checked />
+            Ingen
+          </label>
+          <label class="choice">
+            <input type="radio" name="companion" value="passenger" />
+            En medresenär
+          </label>
+          <label class="choice">
+            <input type="radio" name="companion" value="escort" />
+            En ledsagare
+          </label>
+        </fieldset>
+
+        <div class="form-card">
+          <label for="driver-note"
+            ><strong>Instruktion till chauffören</strong> (valfritt)</label
+          >
+          <p id="driver-note-hint">
+            Texten är förifylld för Birgitta. Du kan ändra eller ta bort den.
+            Använd inga riktiga personuppgifter.
+          </p>
+          <textarea
+            id="driver-note"
+            rows="3"
+            maxlength="180"
+            aria-describedby="driver-note-hint"
+          >
+Jag har rollator. Möt mig gärna vid porten och ge mig lite extra tid att komma ut till bilen.
+Du når mig på 123-456789.</textarea
+          >
+        </div>
+
+        <button class="action primary" type="submit">
+          Granska bokning
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+
+        <a class="back-link" id="back-to-single-trip" href="enkelresa.html">
+          <span aria-hidden="true">←</span> Tillbaka
+        </a>
+      </form>
+    </main>
+
+    <footer class="shell site-footer">
+      <div>
+        <strong>Laboration 4.2</strong>
+        <span>Fiktiva testuppgifter</span>
+      </div>
+      <a href="tillganglighet.html">Om webbplatsens tillgänglighet</a>
+    </footer>
+  </body>
+</html>

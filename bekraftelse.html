@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bokningsbekräftelse | Resa tryggt</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/favicon/resa-tryggt-favicon-gron.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon/resa-tryggt-favicon-gron.svg"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="dashboard.html">
+          <picture>
+            <source srcset="images/resa-tryggt-vit.svg" type="image/svg+xml" />
+            <img
+              class="logo"
+              src="images/resa-tryggt-vit.png"
+              width="178"
+              height="54"
+              alt="Resa tryggt, min startsida"
+            />
+          </picture>
+        </a>
+        <span class="place">Munkfors</span>
+      </div>
+    </header>
+
+    <main class="shell main" id="innehall" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <ol>
+          <li><a href="dashboard.html">Start</a></li>
+          <li><a href="boka.html">Boka resa</a></li>
+          <li aria-current="page">Bokningsbekräftelse</li>
+        </ol>
+      </nav>
+
+      <h1 id="confirmation-title">Bokningsbekräftelse</h1>
+
+      <div class="notice" id="confirmation-empty">
+        <p>Det finns ingen bekräftad bokning att visa.</p>
+        <a class="back-link" href="boka.html">Gå till Boka resa</a>
+      </div>
+
+      <!-- Visas först när det finns en bekräftad demobokning. -->
+      <div id="confirmation-content" hidden>
+        <p class="lead">
+          Det här är en demobokning. Ingen riktig resa har bokats.
+        </p>
+
+        <div class="stack">
+          <div class="notice">
+            <h2>Bokningsnummer</h2>
+            <p id="confirmation-reference"></p>
+          </div>
+
+          <div class="form-card">
+            <h2>Din resa</h2>
+            <p>Från: Hem · Testvägen 4, Munkfors</p>
+            <p>Till: <span id="confirmation-destination"></span></p>
+            <p>
+              Önskad hämtning:
+              <time datetime="2026-12-18T10:00">18 december kl. 10.00</time>
+            </p>
+          </div>
+
+          <div class="form-card">
+            <h2>Beräknat hämtningsintervall</h2>
+            <p>Kl. 09.50 till 10.10 (exempel)</p>
+          </div>
+
+          <a class="action primary" href="mina-resor.html">
+            Visa Mina resor
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="back-link" href="dashboard.html">Till startsidan</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="shell site-footer">
+      <div>
+        <strong>Laboration 4.2</strong>
+        <span>Fiktiva testuppgifter</span>
+      </div>
+      <a href="tillganglighet.html">Om webbplatsens tillgänglighet</a>
+    </footer>
+  </body>
+</html>

@@ -384,3 +384,101 @@ a {
     column-gap: 1.5rem;
   }
 }
+/* Steg 1: fasta bokningsuppgifter och det valbara resmålet. */
+.form-card {
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.form-card p + p {
+  margin-top: 0.2rem;
+}
+
+/* Lyft fram resmålsvalet, så det skiljer sig från de fasta uppgifterna. */
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+
+.form-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Vit fokusram syns mot den gröna rutan runt vallistan. */
+.form-field select:focus-visible {
+  outline-color: var(--white);
+}
+
+/* En riktig knapp ärver inte automatiskt samma typsnitt som länkarna. */
+button.action {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.action:disabled {
+  border-color: #dfe3df;
+  background: #dfe3df;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: default;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+/* Hela raden går att trycka på, inte bara den lilla radioknappen. */
+.choices {
+  margin: 0;
+}
+
+.choices .choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+.choice input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--forest);
+}
+
+/* Ge instruktionen ett skrivfält i samma stil som resmålsväljaren. */
+.booking-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}

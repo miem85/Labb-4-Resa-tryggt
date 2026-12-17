@@ -1,0 +1,233 @@
+(() => {
+  const destination = document.querySelector("#destination");
+  const continueButton = document.querySelector("#continue-booking");
+  const hint = document.querySelector("#destination-hint");
+
+  if (!destination || !continueButton || !hint) {
+    return;
+  }
+
+  // Läs upp en ändrad status utan att flytta besökarens fokus.
+  hint.setAttribute("role", "status");
+
+  function updateContinueButton() {
+    const hasDestination = destination.validity.valid;
+
+    continueButton.disabled = !hasDestination;
+
+    const message = hasDestination
+      ? "Resmål valt. Du kan fortsätta."
+      : "Välj ett resmål för att fortsätta.";
+
+    if (hint.textContent !== message) {
+      hint.textContent = message;
+    }
+  }
+
+  destination.addEventListener("change", updateContinueButton);
+
+  // Uppdatera även när webbläsaren återställer sidan via Bakåt.
+  window.addEventListener("pageshow", updateContinueButton);
+  updateContinueButton();
+})();
+(() => {
+  const destinations = {
+    kulturhuset: "Kulturhuset, Munkfors",
+    biblioteket: "Biblioteket, Munkfors",
+  };
+
+  const companions = {
+    none: "Ingen medresenär eller ledsagare",
+    passenger: "En medresenär",
+    escort: "En ledsagare",
+  };
+
+  const draftKey = "resa-tryggt:enkelresa";
+  const params = new URLSearchParams(window.location.search);
+  const destination = params.get("destination");
+  const validDestination = Object.hasOwn(destinations, destination);
+
+  function readDraft() {
+    try {
+      return JSON.parse(sessionStorage.getItem(draftKey));
+    } catch {
+      return null;
+    }
+  }
+
+  // Steg 1: återställ valt resmål om Birgitta går tillbaka från steg 2.
+  const singleTripForm = document.querySelector("#single-trip-form");
+  if (singleTripForm) {
+    const select = singleTripForm.elements.namedItem("destination");
+
+    if (validDestination) {
+      select.value = destination;
+      select.dispatchEvent(new Event("change"));
+    }
+
+    singleTripForm.addEventListener("submit", () => {
+      // En ny bokning ska inte ärva instruktionen från en tidigare resa.
+      if (!validDestination || select.value !== destination) {
+        try {
+          sessionStorage.removeItem(draftKey);
+        } catch {
+          // Steg 1 fungerar utan lagring.
+        }
+      }
+    });
+  }
+
+  // Steg 2: för vidare resmålet och spara fritexten utanför webbadressen.
+  const optionsForm = document.querySelector("#trip-options-form");
+  if (optionsForm && validDestination) {
+    const note = document.querySelector("#driver-note");
+    const backLink = document.querySelector("#back-to-single-trip");
+    const draft = readDraft();
+
+    document.querySelector("#trip-destination").value = destination;
+    backLink.href = "enkelresa.html?" + new URLSearchParams({ destination });
+
+    if (draft?.destination === destination) {
+      note.value = draft.note;
+      if (Object.hasOwn(companions, draft.companion)) {
+        optionsForm.elements.namedItem("companion").value = draft.companion;
+      }
+    }
+
+    note.addEventListener("input", () => note.setCustomValidity(""));
+
+    optionsForm.addEventListener("submit", (event) => {
+      const instruction = note.value.trim();
+
+      try {
+        sessionStorage.setItem(
+          draftKey,
+          JSON.stringify({
+            destination,
+            companion: optionsForm.elements.namedItem("companion").value,
+            note: instruction,
+          }),
+        );
+      } catch {
+        if (instruction) {
+          event.preventDefault();
+          note.setCustomValidity(
+            "Instruktionen kan inte sparas i den här fliken. " +
+              "Ta bort texten om du vill fortsätta utan instruktion.",
+          );
+          note.reportValidity();
+        }
+      }
+    });
+  }
+
+  // Steg 3: visa det Birgitta valde och skrev, inte exempelvärden.
+  const review = document.querySelector("#booking-review");
+  const companion = params.get("companion");
+
+  if (review && validDestination && Object.hasOwn(companions, companion)) {
+    const draft = readDraft();
+    const instruction = draft?.destination === destination ? draft.note : "";
+
+    document.querySelector("#review-destination").textContent =
+      destinations[destination];
+    document.querySelector("#review-companion").textContent =
+      companions[companion];
+    // Exempelresa inom en zon. Medresenären räknas som vuxen i demon.
+    const ownFare = 52;
+    const companionFare = companion === "passenger" ? ownFare : 0;
+    const total = ownFare + companionFare;
+
+    const fareDetails = {
+      none: "Birgitta: 52 kr",
+      passenger: "Birgitta: 52 kr + vuxen medresenär: 52 kr",
+      escort: "Birgitta: 52 kr + beviljad ledsagare: 0 kr",
+    };
+
+    const fareSummary = review.querySelector(".notice:not(#review-warning) p");
+    fareSummary.textContent =
+      total +
+      " kr totalt · " +
+      fareDetails[companion] +
+      " · samlingsfaktura (exempel)";
+    const notePreview = document.querySelector("#review-driver-note");
+    notePreview.replaceChildren();
+
+    // Visa radbrytningarna från skrivfältet och behandla texten som text, inte HTML.
+    for (const line of (instruction || "Ingen instruktion angiven.").split(
+      "\n",
+    )) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = line;
+      notePreview.append(paragraph);
+    }
+
+    document.querySelector("#back-to-trip-options").href =
+      "anpassa.html?" + new URLSearchParams({ destination });
+    document.querySelector("#review-warning").hidden = true;
+    document.querySelector("#confirm-booking").disabled = false;
+  }
+})();
+(() => {
+  const bookingKey = "resa-tryggt:bekraftad-resa";
+  const confirmButton = document.querySelector("#confirm-booking");
+
+  if (confirmButton) {
+    confirmButton.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (confirmButton.disabled) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const booking = {
+        reference: "DEMO-" + Date.now().toString(36).toUpperCase(),
+        destination: document.querySelector("#review-destination").textContent,
+        destinationId: params.get("destination"),
+        companion: params.get("companion"),
+        pickupDate: "2026-12-18",
+        pickupTime: "10:00",
+        status: "booked",
+      };
+
+      try {
+        sessionStorage.setItem(bookingKey, JSON.stringify(booking));
+      } catch {
+        const warning = document.querySelector("#review-warning");
+        warning.setAttribute("role", "alert");
+        warning.hidden = false;
+        warning.textContent =
+          "Demobokningen kunde inte sparas i den här fliken.";
+        return;
+      }
+
+      // Bara bokningsnumret hamnar i webbadressen, inte instruktionen.
+      const confirmationUrl = new URL("bekraftelse.html", window.location.href);
+      confirmationUrl.searchParams.set("bokning", booking.reference);
+      window.location.assign(confirmationUrl.href);
+    });
+  }
+
+  const confirmation = document.querySelector("#confirmation-content");
+  if (!confirmation) return;
+
+  let booking;
+
+  try {
+    booking = JSON.parse(sessionStorage.getItem(bookingKey));
+  } catch {
+    return;
+  }
+
+  // Utan ett matchande nummer visas sidans vanliga tomläge.
+  const reference = new URLSearchParams(window.location.search).get("bokning");
+  if (!booking || !reference || booking.reference !== reference) return;
+
+  document.querySelector("#confirmation-title").textContent = "Resan är bokad";
+  document.querySelector("#confirmation-reference").textContent =
+    booking.reference;
+  document.querySelector("#confirmation-destination").textContent =
+    booking.destination;
+  document.querySelector("#confirmation-empty").hidden = true;
+  confirmation.hidden = false;
+  document.title = "Resan är bokad | Resa tryggt";
+})();
