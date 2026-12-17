@@ -1,0 +1,240 @@
+/* Lokala typsnitt. Webbläsaren visar reservtypsnittet medan filen laddas. */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Gemensamma färger och hörnradier för hela webbplatsen. */
+:root {
+  --forest: #294e43;
+  --ink: #24332e;
+  --paper: #faf8f3;
+  --sage: #d8e6d9;
+  --border: #65796c;
+  --white: #fff;
+  --focus: #1d4e89;
+  --radius: 0.75rem;
+}
+
+/* Kantlinjer och mellanrum innanför en ruta räknas in i dess bredd. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1.0625rem / 1.5 "Atkinson Hyperlegible",
+    Arial,
+    sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Rubriken växer från mobil till dator, men bara upp till en viss storlek. */
+h1 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+/* Vanliga textlänkar är understrukna, så de känns igen även utan färg. */
+a {
+  color: var(--forest);
+  text-underline-offset: 0.16em;
+}
+
+/* Visa tydligt var fokus är när besökaren tabbar. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Hopp­länken ligger utanför vyn tills den får fokus. Den går ändå att tabba till. */
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: var(--white);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Mobile first: ge innehållet sidmarginal på mobilen och en maxbredd på datorn. */
+.shell {
+  width: min(72rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* Sidhuvud */
+.site-header {
+  background: var(--forest);
+  color: var(--white);
+}
+
+.header-inner {
+  min-height: 4.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+}
+
+/* Max 178 px, men loggan får krympa om sidhuvudet blir trångt. */
+.header-inner > a {
+  display: block;
+  width: min(178px, 60%);
+}
+
+/* Vit fokusram syns bättre mot den mörkgröna bakgrunden. */
+.site-header a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* Behåll bildens proportioner, oavsett om SVG eller PNG används. */
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.place,
+.eyebrow,
+.site-footer strong {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Välkomstsida. Huvudinnehållet fyller ut höjden så sidfoten hamnar nedanför. */
+.main {
+  flex: 1;
+  max-width: 36rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem) 2rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--forest);
+}
+
+.lead {
+  margin-bottom: 1.25rem;
+}
+
+/* Stapla rutorna i en kolumn och ge dem samma avstånd. */
+.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Informationsrutan har mild bakgrund, men ingen knappkant eller pil. */
+.notice {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  background: var(--sage);
+}
+
+.notice p,
+.phone p {
+  margin-top: 0.25rem;
+}
+
+.phone {
+  padding: 0.45rem 0 0.45rem 1rem;
+  border-left: 3px solid var(--border);
+}
+
+/* Ge telefonlänken en större tryckyta än själva textraden. */
+.phone a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+/* Navigationslänkar som ser ut som knappar. Minhöjden låter dem växa om texten bryts. */
+.action {
+  display: flex;
+  min-height: 3.375rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Fylld grön yta för sidans huvudval. */
+.action.primary {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--white);
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Sidfot */
+.site-footer {
+  max-width: 36rem;
+  padding-block: 1rem;
+  font-size: 0.875rem;
+}
+
+/* Låt uppgifterna radbrytas om de inte ryms bredvid varandra. */
+.site-footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.site-footer strong {
+  color: var(--forest);
+}
+
+.site-footer > a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
