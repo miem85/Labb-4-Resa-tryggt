@@ -231,3 +231,67 @@
   confirmation.hidden = false;
   document.title = "Resan är bokad | Resa tryggt";
 })();
+(() => {
+  const tripCard = document.querySelector("#booked-trip");
+  const emptyState = document.querySelector("#trips-empty");
+
+  if (!tripCard || !emptyState) return;
+
+  const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+
+  function showBookedTrip() {
+    let booking = null;
+
+    try {
+      booking = JSON.parse(
+        sessionStorage.getItem("resa-tryggt:bekraftad-resa"),
+      );
+    } catch {
+      // Om bokningen inte går att läsa visar vi sidans tomläge.
+    }
+
+    const pickupValue = booking
+      ? booking.pickupDate + "T" + booking.pickupTime
+      : "";
+    const pickup = new Date(pickupValue);
+
+    if (
+      !booking?.reference ||
+      !booking.destination ||
+      Number.isNaN(pickup.getTime())
+    ) {
+      tripCard.hidden = true;
+      emptyState.hidden = false;
+      return;
+    }
+
+    document.querySelector("#trip-status").textContent =
+      booking.status === "cancelled" ? "Avbokad" : "Bokad";
+    document.querySelector("#trip-reference").textContent = booking.reference;
+    document.querySelector("#trip-destination-label").textContent =
+      booking.destination;
+
+    const pickupTime = document.querySelector("#trip-pickup");
+    pickupTime.dateTime = pickupValue;
+    pickupTime.textContent =
+      dateFormat.format(pickup) +
+      " kl. " +
+      booking.pickupTime.replace(":", ".");
+
+    const detailsUrl = new URL("resedetaljer.html", window.location.href);
+    detailsUrl.searchParams.set("bokning", booking.reference);
+    document.querySelector("#trip-details-link").href = detailsUrl.href;
+
+    emptyState.hidden = true;
+    tripCard.hidden = false;
+  }
+
+  showBookedTrip();
+
+  // Läs in bokningen på nytt när besökaren kommer tillbaka med Bakåt.
+  window.addEventListener("pageshow", showBookedTrip);
+})();
