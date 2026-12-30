@@ -503,3 +503,62 @@
   renderCancellation();
   window.addEventListener("pageshow", renderCancellation);
 })();
+// Dashboard: visa endast en aktiv bokning som nästa resa.
+(() => {
+  const emptyState = document.querySelector("#next-trip-empty");
+  const tripCard = document.querySelector("#next-trip-booked");
+  if (!emptyState || !tripCard) return;
+
+  const bookingKey = "resa-tryggt:bekraftad-resa";
+  const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+
+  function updateNextTrip() {
+    let booking = null;
+
+    try {
+      booking = JSON.parse(sessionStorage.getItem(bookingKey));
+    } catch {
+      // Vid otillgänglig lagring visas tomläget.
+    }
+
+    const pickup = new Date(`${booking?.pickupDate}T${booking?.pickupTime}`);
+
+    if (
+      !booking?.reference ||
+      !booking.destination ||
+      booking.status !== "booked" ||
+      Number.isNaN(pickup.getTime())
+    ) {
+      emptyState.hidden = false;
+      tripCard.hidden = true;
+      return;
+    }
+
+    const date = document.querySelector("#next-trip-date");
+    const time = document.querySelector("#next-trip-time");
+    const formattedDate = dateFormat.format(pickup);
+
+    date.dateTime = booking.pickupDate;
+    date.textContent =
+      formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+    time.dateTime = booking.pickupTime;
+    time.textContent = booking.pickupTime.replace(":", ".");
+
+    document.querySelector("#next-trip-destination").textContent =
+      booking.destination;
+
+    const params = new URLSearchParams({ bokning: booking.reference });
+    document.querySelector("#next-trip-link").href =
+      `resedetaljer.html?${params}`;
+
+    emptyState.hidden = true;
+    tripCard.hidden = false;
+  }
+
+  updateNextTrip();
+  window.addEventListener("pageshow", updateNextTrip);
+})();
