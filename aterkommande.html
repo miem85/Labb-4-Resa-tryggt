@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Återkommande resor | Resa tryggt</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/favicon/resa-tryggt-favicon-gron.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon/resa-tryggt-favicon-gron.svg"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="dashboard.html">
+          <picture>
+            <source srcset="images/resa-tryggt-vit.svg" type="image/svg+xml" />
+            <img
+              class="logo"
+              src="images/resa-tryggt-vit.png"
+              width="178"
+              height="54"
+              alt="Resa tryggt, min startsida"
+            />
+          </picture>
+        </a>
+        <span class="place">Munkfors</span>
+      </div>
+    </header>
+
+    <main class="shell main" id="innehall" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <ol>
+          <li><a href="dashboard.html">Start</a></li>
+          <li><a href="boka.html">Boka resa</a></li>
+          <li id="series-breadcrumb" aria-current="page">Återkommande</li>
+        </ol>
+      </nav>
+
+      <h1 id="series-title" tabindex="-1">Återkommande resor</h1>
+
+      <!-- Steg 1: planera de återkommande resorna. -->
+      <div id="series-plan">
+        <p class="lead">Simulerat exempel på veckobokning.</p>
+
+        <form class="stack" id="series-form">
+          <div class="form-card series-field">
+            <h2>Rutt</h2>
+            <p>Från: Hem · Testvägen 4, Munkfors</p>
+            <label for="series-destination">Till</label>
+            <select id="series-destination" name="destination" required>
+              <option value="kulturhuset">Kulturhuset, Munkfors</option>
+              <option value="biblioteket">Biblioteket, Munkfors</option>
+            </select>
+          </div>
+
+          <fieldset
+            class="form-card choices"
+            aria-describedby="series-days-hint"
+          >
+            <legend><strong>Upprepas</strong></legend>
+            <p id="series-days-hint">Välj en eller flera veckodagar.</p>
+            <div class="series-days">
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="1" />
+                Måndag</label
+              >
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="2" />
+                Tisdag</label
+              >
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="3" />
+                Onsdag</label
+              >
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="4" />
+                Torsdag</label
+              >
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="5" checked />
+                Fredag</label
+              >
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="6" />
+                Lördag</label
+              >
+              <label class="choice"
+                ><input type="checkbox" name="weekday" value="0" />
+                Söndag</label
+              >
+            </div>
+            <div class="series-field">
+              <label for="series-time">Önskad hämtning</label>
+              <input
+                type="time"
+                id="series-time"
+                name="time"
+                value="10:00"
+                required
+              />
+            </div>
+          </fieldset>
+
+          <div class="form-card series-field">
+            <h2>Tillfällen</h2>
+            <label for="series-start">Från och med</label>
+            <input
+              type="date"
+              id="series-start"
+              name="start"
+              value="2026-12-18"
+              required
+            />
+            <label for="series-end">Till och med</label>
+            <input
+              type="date"
+              id="series-end"
+              name="end"
+              value="2027-01-01"
+              required
+            />
+            <p id="series-preview" role="status">
+              Välj period för att visa resorna.
+            </p>
+          </div>
+
+          <p
+            class="warning-card form-card"
+            id="series-error"
+            role="alert"
+            hidden
+          ></p>
+
+          <button
+            type="submit"
+            class="action primary"
+            id="series-review-button"
+            disabled
+          >
+            Fortsätt
+            <span class="arrow" aria-hidden="true">›</span>
+          </button>
+          <a class="back-link" href="boka.html">
+            <span aria-hidden="true">←</span> Tillbaka
+          </a>
+        </form>
+      </div>
+
+      <!-- Steg 2: granska resorna och den beräknade avgiften. -->
+      <div id="series-review" hidden>
+        <p class="lead">Kontrollera att alla resor stämmer.</p>
+        <div class="stack">
+          <section class="form-card" aria-labelledby="series-trips-heading">
+            <h2 id="series-trips-heading">Resor</h2>
+            <p id="series-review-route"></p>
+            <ul id="series-review-dates"></ul>
+          </section>
+          <section class="form-card" aria-labelledby="series-price-heading">
+            <h2 id="series-price-heading">Exempelpris</h2>
+            <p id="series-review-price"></p>
+          </section>
+          <p
+            id="series-save-error"
+            class="warning-card form-card"
+            role="alert"
+            hidden
+          ></p>
+          <button
+            type="button"
+            class="action primary"
+            id="series-confirm-button"
+          >
+            Bekräfta serien
+            <span class="arrow" aria-hidden="true">›</span>
+          </button>
+          <a class="back-link" id="series-back" href="aterkommande.html">
+            <span aria-hidden="true">←</span> Tillbaka
+          </a>
+        </div>
+      </div>
+
+      <!-- Steg 3: bekräftelse efter att serien har sparats. -->
+      <div id="series-confirmation" hidden>
+        <p class="lead">Inga riktiga resor har bokats.</p>
+        <div class="stack">
+          <section class="notice" aria-labelledby="series-confirmation-count">
+            <h2 id="series-confirmation-count"></h2>
+            <p id="series-confirmation-first"></p>
+            <p>Bokningsnummer: <span id="series-reference"></span></p>
+          </section>
+          <a class="action primary" href="mina-resor.html">
+            Visa Mina resor
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="action" href="dashboard.html">Till startsidan</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="shell site-footer">
+      <div>
+        <strong>Laboration 4.2</strong>
+        <span>Fiktiva testuppgifter</span>
+      </div>
+      <a href="tillganglighet.html">Om webbplatsens tillgänglighet</a>
+    </footer>
+  </body>
+</html>

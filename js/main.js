@@ -562,3 +562,206 @@
   updateNextTrip();
   window.addEventListener("pageshow", updateNextTrip);
 })();
+// Återkommande resor: beräkna datum och visa bokningens tre steg.
+(() => {
+  const form = document.querySelector("#series-form");
+  if (!form) return;
+
+  const title = document.querySelector("#series-title");
+  const breadcrumb = document.querySelector("#series-breadcrumb");
+  const plan = document.querySelector("#series-plan");
+  const review = document.querySelector("#series-review");
+  const confirmation = document.querySelector("#series-confirmation");
+  const error = document.querySelector("#series-error");
+  const preview = document.querySelector("#series-preview");
+  let series = null;
+
+  const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+
+  function formatDate(date) {
+    return dateFormat.format(new Date(date + "T00:00:00Z"));
+  }
+
+  // Räkna fram de datum som matchar valda veckodagar inom perioden.
+  function calculateDates() {
+    const start = new Date(form.elements.start.value + "T00:00:00Z");
+    const end = new Date(form.elements.end.value + "T00:00:00Z");
+    const weekdays = new FormData(form).getAll("weekday").map(Number);
+    const dates = [];
+
+    // Begränsa perioden i demon till åtta veckor.
+    if (!weekdays.length || !(end >= start) || end - start > 55 * 86400000) {
+      return dates;
+    }
+
+    for (
+      let day = new Date(start);
+      day <= end;
+      day.setUTCDate(day.getUTCDate() + 1)
+    ) {
+      if (weekdays.includes(day.getUTCDay())) {
+        dates.push(day.toISOString().slice(0, 10));
+      }
+    }
+    return dates;
+  }
+
+  function updatePreview() {
+    const dates = calculateDates();
+    preview.textContent = dates.length
+      ? `Antal resor: ${dates.length}. Första resa: ${formatDate(dates[0])}.`
+      : "Välj veckodag och en giltig period på högst åtta veckor.";
+  }
+
+  // Visa rätt steg utan att ladda en ny sida.
+  function showStep(step, heading, crumb) {
+    plan.hidden = step !== "plan";
+    review.hidden = step !== "review";
+    confirmation.hidden = step !== "confirmation";
+    title.textContent = heading;
+    breadcrumb.textContent = crumb;
+    document.title = `${heading} | Resa tryggt`;
+    title.focus();
+  }
+
+  form.addEventListener("change", () => {
+    error.hidden = true;
+    updatePreview();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const dates = calculateDates();
+
+    if (!dates.length) {
+      error.hidden = false;
+      error.textContent =
+        "Välj minst en veckodag och en giltig period på högst åtta veckor.";
+      return;
+    }
+
+    const destination = form.elements.destination;
+    series = {
+      destination: destination.options[destination.selectedIndex].text,
+      dates,
+      time: form.elements.time.value,
+      status: "booked",
+    };
+
+    document.querySelector("#series-review-route").textContent =
+      `Hem till ${series.destination}.`;
+
+    const list = document.querySelector("#series-review-dates");
+    list.replaceChildren();
+
+    for (const date of series.dates) {
+      const item = document.createElement("li");
+      item.textContent = `${formatDate(date)} kl. ${series.time.replace(":", ".")}`;
+      list.append(item);
+    }
+
+    document.querySelector("#series-review-price").textContent =
+      `52 kr per resa · totalt ${dates.length * 52} kr (exempel)`;
+    showStep("review", "Granska serien", "Granska serien");
+  });
+
+  document.querySelector("#series-back").addEventListener("click", (event) => {
+    event.preventDefault();
+    showStep("plan", "Återkommande resor", "Återkommande");
+  });
+
+  document
+    .querySelector("#series-confirm-button")
+    .addEventListener("click", () => {
+      if (!series) return;
+
+      series.reference = "SERIE-" + Date.now().toString(36).toUpperCase();
+
+      try {
+        sessionStorage.setItem(
+          "resa-tryggt:aterkommande-resor",
+          JSON.stringify(series),
+        );
+      } catch {
+        const saveError = document.querySelector("#series-save-error");
+        saveError.hidden = false;
+        saveError.textContent = "Resorna kunde inte sparas. Försök igen.";
+        return;
+      }
+
+      document.querySelector("#series-confirmation-count").textContent =
+        `${series.dates.length} resor i exemplet`;
+      document.querySelector("#series-confirmation-first").textContent =
+        `Första resa: ${formatDate(series.dates[0])} kl. ${series.time.replace(":", ".")}`;
+      document.querySelector("#series-reference").textContent =
+        series.reference;
+      showStep("confirmation", "Serien är bokad", "Serien är bokad");
+    });
+
+  document.querySelector("#series-review-button").disabled = false;
+  updatePreview();
+})();
+// Mina resor: visa återkommande resor separat från enkelresan.
+(() => {
+  const card = document.querySelector("#booked-series");
+  if (!card) return;
+
+  const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+
+  function showBookedSeries() {
+    let series = null;
+
+    try {
+      series = JSON.parse(
+        sessionStorage.getItem("resa-tryggt:aterkommande-resor"),
+      );
+    } catch {
+      card.hidden = true;
+      return;
+    }
+
+    if (
+      !series?.reference ||
+      series.status !== "booked" ||
+      !Array.isArray(series.dates) ||
+      !series.dates.length
+    ) {
+      card.hidden = true;
+      return;
+    }
+
+    document.querySelector("#booked-series-reference").textContent =
+      series.reference;
+    document.querySelector("#booked-series-route").textContent =
+      `Hem till ${series.destination}.`;
+    document.querySelector("#booked-series-count").textContent =
+      `${series.dates.length} bokade resor`;
+    document.querySelector("#booked-series-price").textContent =
+      `Beräknad avgift: ${series.dates.length * 52} kr (exempel)`;
+
+    const list = document.querySelector("#booked-series-dates");
+    list.replaceChildren();
+
+    for (const date of series.dates) {
+      const item = document.createElement("li");
+      const formattedDate = dateFormat.format(new Date(date + "T00:00:00Z"));
+      item.textContent = `${formattedDate} kl. ${series.time.replace(":", ".")}`;
+      list.append(item);
+    }
+
+    card.hidden = false;
+    document.querySelector("#trips-empty").hidden = true;
+  }
+
+  showBookedSeries();
+  window.addEventListener("pageshow", showBookedSeries);
+})();

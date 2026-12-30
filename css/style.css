@@ -508,3 +508,55 @@ button.action:disabled {
   background: #fbe9e7;
   color: var(--ink);
 }
+/* Fält för återkommande resor. */
+.series-field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.series-field label {
+  font-weight: 700;
+}
+
+.series-field select,
+.series-field input[type="date"],
+.series-field input[type="time"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Veckodagar: hela etiketten är klickbar och minst 44 px hög. */
+.series-days {
+  display: grid;
+  gap: 0.25rem 0.75rem;
+  margin-block: 0.5rem;
+}
+
+.series-days input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--forest);
+}
+
+/* Två kolumner först när de ryms utan trängsel. */
+@media (min-width: 23rem) {
+  .series-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Resorna blir en tydlig lista i granskningssteget. */
+#series-review-dates {
+  margin-block: 0.5rem 0;
+  padding-inline-start: 1.5rem;
+}

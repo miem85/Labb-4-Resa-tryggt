@@ -76,7 +76,25 @@
             </a>
           </article>
         </div>
-
+        <!-- Visas när användaren har bokat en återkommande serie. -->
+        <div id="booked-series" hidden>
+          <article
+            class="form-card stack"
+            aria-labelledby="booked-series-title"
+          >
+            <div>
+              <h2 id="booked-series-title">Återkommande resor</h2>
+              <p>Status: <strong>Bokad</strong></p>
+              <p>Bokningsnummer: <span id="booked-series-reference"></span></p>
+            </div>
+            <div>
+              <p id="booked-series-route"></p>
+              <p><strong id="booked-series-count"></strong></p>
+              <ul id="booked-series-dates"></ul>
+              <p id="booked-series-price"></p>
+            </div>
+          </article>
+        </div>
         <a class="back-link" href="dashboard.html">Tillbaka till start</a>
       </div>
     </main>
