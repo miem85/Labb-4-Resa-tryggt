@@ -482,3 +482,22 @@ button.action:disabled {
   font: inherit;
   resize: vertical;
 }
+/* Blå knapp för ändring av en befintlig resa. */
+.action.change {
+  border-color: #215176;
+  background: #215176;
+  color: var(--white);
+}
+
+/* Röd kant visar att avbokning är en åtgärd som kräver försiktighet. */
+.action.danger {
+  border-color: #a12d2d;
+  background: var(--white);
+  color: #a12d2d;
+}
+
+/* Fylld röd knapp reserveras för den slutliga bekräftelsen av avbokning. */
+.action.danger.confirm {
+  background: #a12d2d;
+  color: var(--white);
+}

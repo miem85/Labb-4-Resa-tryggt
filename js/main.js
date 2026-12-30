@@ -295,3 +295,85 @@
   // Läs in bokningen på nytt när besökaren kommer tillbaka med Bakåt.
   window.addEventListener("pageshow", showBookedTrip);
 })();
+// Resedetaljer: visa den sparade bokningen och tillgängliga åtgärder.
+(() => {
+  const content = document.querySelector("#details-content");
+  const emptyState = document.querySelector("#details-empty");
+
+  // Kör bara koden på resedetaljer.html.
+  if (!content || !emptyState) return;
+
+  const title = document.querySelector("#details-title");
+  const actions = document.querySelector("#details-actions");
+  const bookingKey = "resa-tryggt:bekraftad-resa";
+
+  const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+    day: "numeric",
+    month: "long",
+  });
+
+  function showTripDetails() {
+    let booking = null;
+
+    try {
+      booking = JSON.parse(sessionStorage.getItem(bookingKey));
+    } catch {
+      // Visa tomläget om bokningen inte kan läsas.
+    }
+
+    const reference = new URLSearchParams(location.search).get("bokning");
+    const pickupValue = booking
+      ? `${booking.pickupDate}T${booking.pickupTime}`
+      : "";
+    const pickup = new Date(pickupValue);
+
+    // Kontrollera att uppgifterna tillhör rätt bokning.
+    if (
+      !booking?.reference ||
+      !booking.destination ||
+      (reference !== null && reference !== booking.reference) ||
+      Number.isNaN(pickup.getTime()) ||
+      !["booked", "cancelled"].includes(booking.status)
+    ) {
+      title.textContent = "Resedetaljer";
+      content.hidden = true;
+      actions.hidden = true;
+      emptyState.hidden = false;
+      return;
+    }
+
+    const isCancelled = booking.status === "cancelled";
+
+    title.textContent = `Resa ${dateFormat.format(pickup)}`;
+    document.querySelector("#details-route").textContent =
+      `Hem till ${booking.destination}.`;
+    document.querySelector("#details-status").textContent = isCancelled
+      ? "Avbokad"
+      : "Bokad";
+    document.querySelector("#details-reference").textContent =
+      booking.reference;
+
+    const time = document.querySelector("#details-pickup");
+    time.dateTime = pickupValue;
+    time.textContent = booking.pickupTime.replace(":", ".");
+
+    // En avbokad resa ska inte kunna ändras eller avbokas igen.
+    document.querySelector("#details-pickup-row").hidden = isCancelled;
+    actions.hidden = isCancelled;
+
+    // Skicka med bokningsnumret, inte personuppgifter.
+    const params = new URLSearchParams({ bokning: booking.reference });
+    document.querySelector("#change-trip-link").href =
+      `andra-resa.html?${params}`;
+    document.querySelector("#cancel-trip-link").href =
+      `avboka-resa.html?${params}`;
+
+    emptyState.hidden = true;
+    content.hidden = false;
+  }
+
+  showTripDetails();
+
+  // Läs in aktuell status även när besökaren använder Bakåt.
+  window.addEventListener("pageshow", showTripDetails);
+})();

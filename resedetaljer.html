@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resedetaljer | Resa tryggt</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/favicon/resa-tryggt-favicon-gron.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon/resa-tryggt-favicon-gron.svg"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="dashboard.html">
+          <picture>
+            <source srcset="images/resa-tryggt-vit.svg" type="image/svg+xml" />
+            <img
+              class="logo"
+              src="images/resa-tryggt-vit.png"
+              width="178"
+              height="54"
+              alt="Resa tryggt, min startsida"
+            />
+          </picture>
+        </a>
+        <span class="place">Munkfors</span>
+      </div>
+    </header>
+
+    <main class="shell main" id="innehall" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <ol>
+          <li><a href="dashboard.html">Start</a></li>
+          <li><a href="mina-resor.html">Mina resor</a></li>
+          <li aria-current="page">Resedetaljer</li>
+        </ol>
+      </nav>
+
+      <h1 id="details-title">Resedetaljer</h1>
+
+      <!-- Tomläge om ingen matchande demobokning finns. -->
+      <div class="notice" id="details-empty">
+        <p>Det finns ingen bokad resa att visa.</p>
+        <a class="back-link" href="mina-resor.html">
+          <span aria-hidden="true">←</span> Tillbaka till Mina resor
+        </a>
+      </div>
+
+      <!-- Fylls med uppgifter från den sparade demobokningen. -->
+      <div id="details-content" hidden>
+        <p class="lead" id="details-route"></p>
+
+        <div class="stack">
+          <section class="form-card" aria-labelledby="status-heading">
+            <h2 id="status-heading">Status</h2>
+            <p>
+              <strong id="details-status"></strong>
+              <span id="details-pickup-row">
+                · hämtning kl. <time id="details-pickup"></time>
+              </span>
+            </p>
+            <p>Bokningsnummer: <span id="details-reference"></span></p>
+          </section>
+
+          <!-- Ändring och avbokning visas bara för en aktiv resa. -->
+          <div id="details-actions" hidden>
+            <div class="stack">
+              <a
+                class="action change"
+                id="change-trip-link"
+                href="andra-resa.html"
+              >
+                Ändra resan
+                <span class="arrow" aria-hidden="true">›</span>
+              </a>
+              <a
+                class="action danger"
+                id="cancel-trip-link"
+                href="avboka-resa.html"
+              >
+                Avboka resan
+                <span class="arrow" aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+
+          <a class="back-link" href="mina-resor.html">
+            <span aria-hidden="true">←</span> Tillbaka till Mina resor
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="shell site-footer">
+      <div>
+        <strong>Laboration 4.2</strong>
+        <span>Fiktiva testuppgifter</span>
+      </div>
+      <a href="tillganglighet.html">Om webbplatsens tillgänglighet</a>
+    </footer>
+  </body>
+</html>
