@@ -269,8 +269,20 @@
       return;
     }
 
-    document.querySelector("#trip-status").textContent =
-      booking.status === "cancelled" ? "Avbokad" : "Bokad";
+    // Skilj aktiva resor från avbokade resor med både text och färg.
+    const isCancelled = booking.status === "cancelled";
+
+    document.querySelector("#trip-status").textContent = isCancelled
+      ? "Avbokad"
+      : "Bokad";
+
+    document.querySelector("#booked-trip-title").textContent = isCancelled
+      ? "Din avbokade resa"
+      : "Din bokade resa";
+
+    tripCard
+      .querySelector("article")
+      .classList.toggle("warning-card", isCancelled);
     document.querySelector("#trip-reference").textContent = booking.reference;
     document.querySelector("#trip-destination-label").textContent =
       booking.destination;
@@ -376,4 +388,118 @@
 
   // Läs in aktuell status även när besökaren använder Bakåt.
   window.addEventListener("pageshow", showTripDetails);
+})();
+// Avbokning av en befintlig demoresa.
+(() => {
+  const form = document.querySelector("#cancel-form");
+  if (!form) return;
+
+  const bookingKey = "resa-tryggt:bekraftad-resa";
+  const reference = new URLSearchParams(location.search).get("bokning");
+  const title = document.querySelector("#cancel-title");
+  const breadcrumb = document.querySelector("#cancel-breadcrumb");
+  const emptyState = document.querySelector("#cancel-empty");
+  const content = document.querySelector("#cancel-content");
+  const confirmation = document.querySelector("#cancel-confirmation");
+  const error = document.querySelector("#cancel-error");
+
+  const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+    day: "numeric",
+    month: "long",
+  });
+
+  // Läs endast den bokning som matchar numret i webbadressen.
+  function readBooking() {
+    try {
+      const booking = JSON.parse(sessionStorage.getItem(bookingKey));
+      const pickup = new Date(`${booking?.pickupDate}T${booking?.pickupTime}`);
+
+      if (
+        booking?.reference &&
+        booking.reference === reference &&
+        booking.destination &&
+        !Number.isNaN(pickup.getTime()) &&
+        ["booked", "cancelled"].includes(booking.status)
+      ) {
+        return booking;
+      }
+    } catch {
+      // Om lagringen inte kan läsas visas tomläget.
+    }
+    return null;
+  }
+
+  function fillPickup(element, booking) {
+    const value = `${booking.pickupDate}T${booking.pickupTime}`;
+    element.dateTime = value;
+    element.textContent = `${dateFormat.format(new Date(value))} kl. ${booking.pickupTime.replace(":", ".")}`;
+  }
+
+  function renderCancellation() {
+    const booking = readBooking();
+
+    emptyState.hidden = !!booking;
+    content.hidden = true;
+    confirmation.hidden = true;
+
+    title.textContent = "Avboka resan?";
+    breadcrumb.textContent = "Avboka resan";
+    document.title = "Avboka resan | Resa tryggt";
+
+    if (!booking) return;
+
+    const route = `Hem till ${booking.destination}.`;
+
+    // Visa bekräftelsen även efter att sidan laddas om.
+    if (booking.status === "cancelled") {
+      title.textContent = "Resan är avbokad";
+      breadcrumb.textContent = "Resan är avbokad";
+      document.title = "Resan är avbokad | Resa tryggt";
+      document.querySelector("#cancelled-reference").textContent =
+        booking.reference;
+      document.querySelector("#cancelled-route").textContent = route;
+      fillPickup(document.querySelector("#cancelled-pickup"), booking);
+      confirmation.hidden = false;
+      return;
+    }
+
+    document.querySelector("#cancel-route").textContent = route;
+    document.querySelector("#cancel-reference").textContent = booking.reference;
+    fillPickup(document.querySelector("#cancel-pickup"), booking);
+
+    const params = new URLSearchParams({ bokning: booking.reference });
+    document.querySelector("#keep-trip-link").href =
+      `resedetaljer.html?${params}`;
+    content.hidden = false;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const booking = readBooking();
+
+    if (!booking || booking.status !== "booked") {
+      renderCancellation();
+      return;
+    }
+
+    // Behåll reseuppgifterna och bokningsnumret, men ändra statusen.
+    booking.status = "cancelled";
+
+    try {
+      sessionStorage.setItem(bookingKey, JSON.stringify(booking));
+    } catch {
+      error.hidden = false;
+      error.textContent = "Resan kunde inte avbokas. Försök igen.";
+      return;
+    }
+
+    error.hidden = true;
+    renderCancellation();
+
+    // Flytta fokus till bekräftelserubriken för tangentbord och skärmläsare.
+    title.focus();
+  });
+
+  renderCancellation();
+  window.addEventListener("pageshow", renderCancellation);
 })();

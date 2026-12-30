@@ -501,3 +501,10 @@ button.action:disabled {
   background: #a12d2d;
   color: var(--white);
 }
+/* Varningsruta för avbokning och avbokningsbekräftelse.
+   Texten är mörk för att behålla god läsbarhet. */
+.warning-card {
+  border-color: #a12d2d;
+  background: #fbe9e7;
+  color: var(--ink);
+}
